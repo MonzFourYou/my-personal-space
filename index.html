@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>My Personal Space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--text:#f3f3f3;--muted:#969696;--soft:#c9c9c9;--accent:#d7d7d7;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");z-index:5}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #222;position:sticky;top:0;background:#090909eF;backdrop-filter:blur(18px);z-index:10}
+.brand{font-size:12px;letter-spacing:.2em;font-weight:700}.brand span{color:#777}
+nav{display:flex;gap:22px;align-items:center}nav a{font-size:12px;color:#aaa;transition:.2s}nav a:hover,nav a.active{color:white}
+.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}
+.hero{padding:100px 0 78px;min-height:490px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.eyebrow,.mono{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;color:#888;text-transform:uppercase}
+.hero h1{font:600 clamp(48px,8vw,92px)/.98 'Playfair Display',serif;letter-spacing:-.045em;margin:22px 0 18px;max-width:800px}
+.hero h1 em{font-weight:500;color:#888}.hero p{color:#999;max-width:460px;line-height:1.8;font-size:14px}
+.hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{border:1px solid #444;background:#eee;color:#111;padding:12px 18px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px);background:white}.btn.secondary{background:transparent;color:#ddd;border-color:#333}.btn.secondary:hover{background:#191919}
+.hero-note{position:absolute;right:0;bottom:78px;text-align:right;color:#666;font:10px/1.8 'DM Mono',monospace}
+section{padding:68px 0;border-top:1px solid #222;scroll-margin-top:75px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:20px}
+.kicker{font:10px 'DM Mono',monospace;color:#777;letter-spacing:.18em;text-transform:uppercase}
+h2{font:500 clamp(30px,4vw,43px) 'Playfair Display',serif;margin:9px 0 0}
+.sub{color:#888;font-size:12px;line-height:1.7;max-width:360px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:linear-gradient(145deg,#151515,#0e0e0e);border:1px solid #292929;border-radius:var(--radius);padding:22px;transition:transform .25s,border-color .25s;min-width:0}
+.card:hover{transform:translateY(-4px);border-color:#555}
+.welcome{grid-column:span 7;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.clock-card{grid-column:span 5;display:flex;flex-direction:column;justify-content:space-between}
+.big-time{font:500 clamp(34px,5vw,54px) 'DM Mono',monospace;letter-spacing:-.07em;margin:16px 0 4px}
+.date{color:#888;font-size:12px}.small-label{font:10px 'DM Mono',monospace;color:#777;letter-spacing:.12em;text-transform:uppercase}
+.welcome h3{font:500 27px 'Playfair Display',serif;margin:10px 0}.welcome p{font-size:13px;color:#999;line-height:1.7;margin:0;max-width:430px}
+.quick{grid-column:span 12;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick a{padding:17px;border:1px solid #292929;border-radius:15px;background:#111;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#ccc;transition:.2s}
+.quick a:hover{background:#1b1b1b;border-color:#555}.arrow{color:#777}
+.diary-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{width:100%;background:#0b0b0b;border:1px solid #303030;color:#eee;border-radius:12px;padding:12px 14px;outline:none;font-size:13px}
+.field:focus{border-color:#777}.field::placeholder{color:#666}
+textarea.field{resize:vertical;min-height:125px;line-height:1.6}
+.form-stack{display:grid;gap:10px}.form-row{display:flex;gap:10px;flex-wrap:wrap}.form-row>*{flex:1}
+.entries{display:grid;gap:10px;max-height:420px;overflow:auto}
+.entry{border:1px solid #292929;background:#101010;border-radius:14px;padding:15px}
+.entry-top{display:flex;justify-content:space-between;gap:10px;color:#777;font:10px 'DM Mono',monospace}
+.entry h3{font:500 19px 'Playfair Display',serif;margin:10px 0 6px}.entry p{font-size:12px;color:#aaa;line-height:1.7;white-space:pre-wrap;margin:0}
+.delete{background:none;border:0;color:#777;cursor:pointer}.delete:hover{color:white}
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.memory{border:1px solid #292929;border-radius:16px;overflow:hidden;background:#111;position:relative}
+.memory img{width:100%;height:190px;object-fit:cover;display:block;background:#202020}
+.memory-info{padding:13px}.memory-info strong{font:500 17px 'Playfair Display',serif}.memory-info p{font-size:11px;color:#888;margin:6px 0 0}
+.upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.file-label{display:inline-flex;align-items:center;gap:8px;border:1px dashed #555;padding:11px 15px;border-radius:12px;color:#bbb;font-size:12px;cursor:pointer}
+input[type=file]{display:none}
+.music-box{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center}
+.album{aspect-ratio:1;background:linear-gradient(145deg,#303030,#111);border:1px solid #393939;border-radius:17px;display:grid;place-items:center;font:500 36px 'Playfair Display',serif;color:#aaa}
+.track-title{font:500 25px 'Playfair Display',serif;margin:8px 0}.track-meta{color:#888;font-size:12px}
+.player-controls{display:flex;gap:10px;align-items:center;margin-top:18px}.player-controls button{background:#eee;color:#111;border:0;border-radius:50%;width:39px;height:39px;cursor:pointer}
+.player-controls .plain{background:#222;color:white}
+#musicAudio{width:100%;margin-top:16px;accent-color:#ddd}
+.secret-wrap{max-width:520px;margin:auto;text-align:center;padding:28px}
+.lock-icon{width:58px;height:58px;border:1px solid #444;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;font-size:22px}
+.secret-wrap h3{font:500 27px 'Playfair Display',serif;margin:0 0 8px}.secret-wrap p{font-size:12px;color:#888;line-height:1.7}
+.secret-content{display:none;text-align:left;margin-top:20px;padding:18px;background:#090909;border:1px solid #333;border-radius:14px}
+.secret-content.show{display:block;animation:fade .5s}
+.linktree{display:flex;justify-content:space-between;align-items:center;padding:22px;border:1px solid #333;border-radius:16px;background:linear-gradient(110deg,#171717,#0c0c0c);transition:.2s}
+.linktree:hover{border-color:#777;transform:translateY(-3px)}.linktree strong{font:500 22px 'Playfair Display',serif}.linktree span{font-size:11px;color:#888}
+footer{padding:28px 0 40px;color:#666;font:10px 'DM Mono',monospace;display:flex;justify-content:space-between;gap:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#eee;color:#111;padding:11px 16px;border-radius:99px;font-size:12px;opacity:0;transition:.3s;z-index:20;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:720px){.wrap{width:min(100% - 28px,600px)}header{height:65px}nav{display:none;position:absolute;top:64px;left:0;right:0;background:#0d0d0d;padding:18px 20px;border-bottom:1px solid #333;flex-wrap:wrap}nav.open{display:flex}.menu{display:block}.hero{padding:75px 0 65px;min-height:430px}.hero-note{position:static;text-align:left;margin-top:35px}.welcome,.clock-card{grid-column:span 12}.quick{grid-template-columns:repeat(2,1fr)}.diary-layout{grid-template-columns:1fr}.memories{grid-template-columns:repeat(2,1fr)}.music-box{grid-template-columns:115px 1fr;gap:15px}.album{font-size:25px}.section-head{align-items:start;flex-direction:column}.sub{max-width:100%}}
+@media(max-width:420px){.memories{grid-template-columns:1fr 1fr}.memory img{height:130px}.music-box{grid-template-columns:1fr}.album{max-width:150px}.quick a{padding:14px;font-size:11px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#home">MY PERSONAL <span>SPACE.</span></a><nav id="nav"><a href="#home">Home</a><a href="#diary">Diary</a><a href="#memories">Memories</a><a href="#music">Music</a><a href="#secret">Secret</a><a href="#findme">Find Me</a></nav><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div></header>
+<main class="wrap">
+<section class="hero" id="home" style="border:0">
+<div class="eyebrow">A PRIVATE CORNER OF MY UNIVERSE · EST. 2026</div>
+<h1>My own little<br><em>universe.</em></h1>
+<p>A little space where my memories live, my thoughts breathe, and the moments I love stay close.</p>
+<div class="hero-actions"><a class="btn" href="#diary">Explore my space ↗</a><a class="btn secondary" href="#memories">View memories</a></div>
+<div class="hero-note">PERSONAL ARCHIVE<br>MADE WITH LITTLE MOMENTS.</div>
+</section>
+<section id="home-content">
+<div class="section-head"><div><div class="kicker">01 / Welcome</div><h2>A space for everything.</h2></div><p class="sub">Not everything needs to be shared with the world. Some things are beautiful just being here.</p></div>
+<div class="grid">
+<div class="card welcome reveal"><div class="small-label">A NOTE TO MYSELF</div><div><h3 id="greeting">Welcome to my space.</h3><p>Take a breath, stay a little, and explore whatever your heart feels like opening today.</p></div></div>
+<div class="card clock-card reveal"><div class="small-label">YOUR LOCAL TIME</div><div><div class="big-time" id="clock">00:00:00</div><div class="date" id="date">Loading date...</div></div><div class="small-label">EVERY MOMENT COUNTS ✦</div></div>
+<div class="quick reveal"><a href="#diary">01 &nbsp; Digital Diary <span class="arrow">↗</span></a><a href="#memories">02 &nbsp; Memory Archive <span class="arrow">↗</span></a><a href="#music">03 &nbsp; My Music <span class="arrow">↗</span></a><a href="#secret">04 &nbsp; Secret Room <span class="arrow">↗</span></a></div>
+</div></section>
+<section id="diary"><div class="section-head"><div><div class="kicker">02 / Personal notes</div><h2>Digital diary.</h2></div><p class="sub">Little thoughts, random days, and words you want to keep.</p></div>
+<div class="diary-layout"><div class="card"><div class="small-label" style="margin-bottom:16px">WRITE A NEW ENTRY</div><form id="diaryForm" class="form-stack"><input class="field" id="diaryTitle" placeholder="Give this entry a title..." maxlength="70" required><div class="form-row"><select class="field" id="diaryMood"><option> მშვიდ / Calm</option><option>Happy</option><option>Grateful</option><option>Confused</option><option>Inspired</option><option>Just because</option></select><input class="field" id="diaryDate" type="date" required></div><textarea class="field" id="diaryText" placeholder="Dear diary..." required></textarea><button class="btn" type="submit">Save entry ↗</button></form></div>
+<div class="card"><div class="small-label" style="margin-bottom:16px">YOUR ENTRIES</div><div id="entries" class="entries"><div class="sub">Your diary is waiting for its first story.</div></div></div></div></section>
+<section id="memories"><div class="section-head"><div><div class="kicker">03 / Moments to keep</div><h2>Memory archive.</h2></div><p class="sub">A collection of moments that deserve a little place in time.</p></div>
+<div class="card" style="margin-bottom:14px"><div class="upload"><label class="file-label" for="memoryFile">＋ Add a memory (photo)</label><input id="memoryFile" type="file" accept="image/*"><input class="field" style="max-width:220px" id="memoryCaption" placeholder="A little caption..."><span class="sub">Photos stay in this browser.</span></div></div>
+<div class="memories" id="memoryGrid"><div class="card sub" style="grid-column:1/-1">Your memory archive is still empty. Add your first photo above.</div></div></section>
+<section id="music"><div class="section-head"><div><div class="kicker">04 / Soundtrack</div><h2>My music.</h2></div><p class="sub">Every season of life has its own soundtrack.</p></div>
+<div class="card music-box"><div class="album" id="albumArt">♪</div><div><div class="small-label">NOW PLAYING / YOUR DEVICE</div><div class="track-title" id="trackName">Choose your soundtrack</div><div class="track-meta" id="trackMeta">Add an audio file from your device to begin.</div><div class="player-controls"><button id="playBtn" aria-label="Play or pause">▶</button><button class="plain" id="stopBtn" aria-label="Stop">■</button><label class="file-label" for="audioFile">＋ Choose audio</label><input type="file" id="audioFile" accept="audio/*"></div><audio id="musicAudio" controls></audio></div></div></section>
+<section id="secret"><div class="section-head"><div><div class="kicker">05 / Hidden corner</div><h2>Secret room.</h2></div><p class="sub">A tiny hidden corner, just for things you want to keep close.</p></div>
+<div class="card secret-wrap"><div class="lock-icon">⌑</div><h3>A little mystery.</h3><p>Enter your secret passphrase to open this corner.<br>Default passphrase: <b style="color:#bbb">moonlight</b> — change it in the script before publishing.</p><form id="secretForm" class="form-row" style="margin-top:18px"><input class="field" id="secretPass" type="password" placeholder="Enter passphrase..." required><button class="btn" type="submit">Unlock</button></form><div class="secret-content" id="secretContent"><div class="small-label">WELCOME TO YOUR SECRET ROOM</div><h3 style="margin-top:12px">This space is yours.</h3><p style="color:#aaa;font-size:13px;line-height:1.8">Write a reminder to yourself: you are allowed to grow slowly, change your mind, and make a life that feels like your own.</p><textarea class="field" id="secretNote" placeholder="Leave a private note in this browser..." style="margin-top:10px"></textarea><button class="btn secondary" id="saveSecret" style="margin-top:10px">Save note</button></div></div></section>
+<section id="findme"><div class="section-head"><div><div class="kicker">06 / Around the internet</div><h2>Find me.</h2></div><p class="sub">One little doorway to all my socials.</p></div>
+<a class="linktree" id="linktreeLink" href="https://linktr.ee/" target="_blank" rel="noopener noreferrer"><div><strong>My Linktree</strong><br><span>Find all my socials in one place.</span></div><span style="font-size:22px;color:#ddd">↗</span></a><p class="sub" style="margin-top:12px">Replace the Linktree URL in the script with your own profile link.</p></section>
+</main>
+<footer class="wrap"><span>© 2026 MY PERSONAL SPACE</span><span>MADE OF MEMORIES & LITTLE MOMENTS.</span><a href="#home">BACK TO TOP ↑</a></footer>
+<div class="toast" id="toast">Saved.</div>
+<script>
+// PERSONALIZE THESE TWO VALUES BEFORE PUBLISHING:
+const LINKTREE_URL = "https://linktr.ee/"; // Replace with your Linktree profile URL
+const SECRET_PASSPHRASE = "moonlight";     // Change this to your own passphrase
+
+document.getElementById('linktreeLink').href = LINKTREE_URL;
+const $ = id => document.getElementById(id);
+const today = new Date();
+$('diaryDate').value = today.toISOString().slice(0,10);
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});const h=d.getHours();$('greeting').textContent=h<11?'A gentle good morning.':h<17?'Hope your day is going softly.':'Good evening, stay a little.'}
+tick();setInterval(tick,1000);
+$('menuBtn').onclick=()=>$('nav').classList.toggle('open');
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>$('nav').classList.remove('open')));
+const toast=(msg)=>{const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+const read=(k,def=[])=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function renderDiary(){const list=read('mps_diary');$('entries').innerHTML='';if(!list.length){$('entries').innerHTML='<div class="sub">Your diary is waiting for its first story.</div>';return}list.slice().reverse().forEach((e,i)=>{const el=document.createElement('article');el.className='entry';el.innerHTML=`<div class="entry-top"><span>${escapeHTML(e.date)} · ${escapeHTML(e.mood)}</span><button class="delete" aria-label="Delete entry">DELETE ×</button></div><h3>${escapeHTML(e.title)}</h3><p>${escapeHTML(e.text)}</p>`;el.querySelector('button').onclick=()=>{const arr=read('mps_diary');arr.splice(arr.length-1-i,1);write('mps_diary',arr);renderDiary();toast('Entry deleted.')};$('entries').append(el)})}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('diaryForm').onsubmit=e=>{e.preventDefault();const arr=read('mps_diary');arr.push({title:$('diaryTitle').value,date:$('diaryDate').value,mood:$('diaryMood').value,text:$('diaryText').value});write('mps_diary',arr);e.target.reset();$('diaryDate').value=new Date().toISOString().slice(0,10);renderDiary();toast('Your entry has been saved.')};renderDiary();
+function renderMemories(){const arr=read('mps_memories');$('memoryGrid').innerHTML='';if(!arr.length){$('memoryGrid').innerHTML='<div class="card sub" style="grid-column:1/-1">Your memory archive is still empty. Add your first photo above.</div>';return}arr.forEach((m,i)=>{const el=document.createElement('article');el.className='memory';el.innerHTML=`<img src="${m.src}" alt="Memory photo"><div class="memory-info"><strong>${escapeHTML(m.caption||'Untitled memory')}</strong><p>${escapeHTML(m.date)}</p><button class="delete" style="margin-top:9px">Remove ×</button></div>`;el.querySelector('button').onclick=()=>{const a=read('mps_memories');a.splice(i,1);write('mps_memories',a);renderMemories();toast('Memory removed.')};$('memoryGrid').append(el)})}
+$('memoryFile').onchange=e=>{const file=e.target.files[0];if(!file)return;if(file.size>1200000){toast('Please choose an image under 1.2 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>{const arr=read('mps_memories');arr.push({src:r.result,caption:$('memoryCaption').value,date:new Date().toLocaleDateString()});try{write('mps_memories',arr);renderMemories();toast('Memory added.')}catch{toast('Browser storage is full. Try a smaller photo.')}};r.readAsDataURL(file);e.target.value='';$('memoryCaption').value=''};renderMemories();
+const audio=$('musicAudio');$('audioFile').onchange=e=>{const f=e.target.files[0];if(!f)return;audio.src=URL.createObjectURL(f);$('trackName').textContent=f.name.replace(/\.[^.]+$/,'');$('trackMeta').textContent='Local audio · from your device';$('albumArt').textContent='♫';audio.play().catch(()=>{});$('playBtn').textContent='Ⅱ'};
+$('playBtn').onclick=()=>{if(!audio.src){toast('Choose an audio file first.');return}if(audio.paused){audio.play();$('playBtn').textContent='Ⅱ'}else{audio.pause();$('playBtn').textContent='▶'}};
+$('stopBtn').onclick=()=>{audio.pause();audio.currentTime=0;$('playBtn').textContent='▶'};audio.onended=()=>$('playBtn').textContent='▶';
+$('secretForm').onsubmit=e=>{e.preventDefault();if($('secretPass').value===SECRET_PASSPHRASE){$('secretContent').classList.add('show');$('secretNote').value=localStorage.getItem('mps_secret_note')||'';toast('Secret room unlocked.')}else toast('That passphrase is not correct.');$('secretPass').value=''};
+$('saveSecret').onclick=()=>{localStorage.setItem('mps_secret_note',$('secretNote').value);toast('Secret note saved.')};
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal,.card').forEach(el=>{el.classList.add('reveal');observer.observe(el)});
+</script>
+</body></html>
